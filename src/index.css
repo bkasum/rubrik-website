@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   DESIGN TOKENS - Brand Agnostic
+   Replace these values when brand colors are finalized.
+   Tokens are in HSL for easy adjustment.
+   ========================================================================== */
+
+:root {
+  /* Base radius */
+  --radius: 0.5rem;
+
+  /* ---------- SEMANTIC COLORS - LIGHT MODE ---------- */
+
+  /* Backgrounds */
+  --background: hsl(0 0% 100%);
+  --background-secondary: hsl(0 0% 98%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(0 0% 9%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 9%);
+
+  /* Text */
+  --foreground: hsl(0 0% 9%);
+  --muted: hsl(0 0% 96%);
+  --muted-foreground: hsl(0 0% 45%);
+
+  /* Primary action (brand color placeholder - neutral for now) */
+  --primary: hsl(0 0% 15%);
+  --primary-foreground: hsl(0 0% 98%);
+
+  /* Secondary action */
+  --secondary: hsl(0 0% 96%);
+  --secondary-foreground: hsl(0 0% 15%);
+
+  /* Accent (brand highlight placeholder) */
+  --accent: hsl(0 0% 96%);
+  --accent-foreground: hsl(0 0% 15%);
+
+  /* Borders & inputs */
+  --border: hsl(0 0% 90%);
+  --border-subtle: hsl(0 0% 94%);
+  --input: hsl(0 0% 90%);
+  --ring: hsl(0 0% 65%);
+
+  /* Feedback colors */
+  --success: hsl(142 71% 45%);
+  --success-foreground: hsl(0 0% 100%);
+  --warning: hsl(38 92% 50%);
+  --warning-foreground: hsl(0 0% 9%);
+  --error: hsl(0 84% 60%);
+  --error-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+
+  /* Chart colors (placeholder) */
+  --chart-1: hsl(220 70% 50%);
+  --chart-2: hsl(160 60% 45%);
+  --chart-3: hsl(30 80% 55%);
+  --chart-4: hsl(280 65% 60%);
+  --chart-5: hsl(340 75% 55%);
+
+  /* Sidebar */
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(0 0% 9%);
+  --sidebar-primary: hsl(0 0% 15%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(0 0% 96%);
+  --sidebar-accent-foreground: hsl(0 0% 15%);
+  --sidebar-border: hsl(0 0% 90%);
+  --sidebar-ring: hsl(0 0% 65%);
+
+  /* ---------- CUSTOM TYPOGRAPHY - PX VALUES (use --ds-text-*) ---------- */
+
+  /* Type scale - Mobile first (default) */
+  --ds-text-xs: 12px;
+  --ds-text-sm: 14px;
+  --ds-text-base: 16px;
+  --ds-text-lg: 18px;
+  --ds-text-xl: 24px;
+  --ds-text-2xl: 32px;
+  --ds-text-3xl: 40px;
+
+  /* Line heights */
+  --ds-leading-tight: 1.2;
+  --ds-leading-snug: 1.35;
+  --ds-leading-normal: 1.5;
+  --ds-leading-relaxed: 1.625;
+
+  /* Font weights */
+  --ds-font-normal: 400;
+  --ds-font-medium: 500;
+  --ds-font-semibold: 600;
+  --ds-font-bold: 700;
+
+  /* ---------- CUSTOM SPACING - 8PX BASE (use --ds-space-*) ---------- */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 16px;
+  --ds-space-4: 24px;
+  --ds-space-5: 32px;
+  --ds-space-6: 48px;
+  --ds-space-7: 64px;
+  --ds-space-8: 96px;
+}
+
+/* ---------- DARK MODE ---------- */
+.dark {
+  /* Backgrounds */
+  --background: hsl(0 0% 7%);
+  --background-secondary: hsl(0 0% 10%);
+  --card: hsl(0 0% 12%);
+  --card-foreground: hsl(0 0% 98%);
+  --popover: hsl(0 0% 12%);
+  --popover-foreground: hsl(0 0% 98%);
+
+  /* Text */
+  --foreground: hsl(0 0% 98%);
+  --muted: hsl(0 0% 18%);
+  --muted-foreground: hsl(0 0% 64%);
+
+  /* Primary action */
+  --primary: hsl(0 0% 98%);
+  --primary-foreground: hsl(0 0% 9%);
+
+  /* Secondary action */
+  --secondary: hsl(0 0% 18%);
+  --secondary-foreground: hsl(0 0% 98%);
+
+  /* Accent */
+  --accent: hsl(0 0% 18%);
+  --accent-foreground: hsl(0 0% 98%);
+
+  /* Borders & inputs */
+  --border: hsl(0 0% 20%);
+  --border-subtle: hsl(0 0% 15%);
+  --input: hsl(0 0% 20%);
+  --ring: hsl(0 0% 45%);
+
+  /* Feedback (slightly adjusted for dark) */
+  --success: hsl(142 71% 45%);
+  --warning: hsl(38 92% 50%);
+  --error: hsl(0 72% 51%);
+  --destructive: hsl(0 62% 55%);
+
+  /* Chart colors (dark mode adjusted) */
+  --chart-1: hsl(220 70% 60%);
+  --chart-2: hsl(160 60% 50%);
+  --chart-3: hsl(30 80% 60%);
+  --chart-4: hsl(280 65% 65%);
+  --chart-5: hsl(340 75% 60%);
+
+  /* Sidebar */
+  --sidebar: hsl(0 0% 10%);
+  --sidebar-foreground: hsl(0 0% 98%);
+  --sidebar-primary: hsl(220 70% 60%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(0 0% 18%);
+  --sidebar-accent-foreground: hsl(0 0% 98%);
+  --sidebar-border: hsl(0 0% 20%);
+  --sidebar-ring: hsl(0 0% 45%);
+}
+
+/* ---------- RESPONSIVE TYPOGRAPHY ---------- */
+
+/* Tablet: 768px+ */
+@media (min-width: 768px) {
+  :root {
+    --ds-text-lg: 20px;
+    --ds-text-xl: 28px;
+    --ds-text-2xl: 40px;
+    --ds-text-3xl: 48px;
+  }
+}
+
+/* Desktop: 1200px+ */
+@media (min-width: 1200px) {
+  :root {
+    --ds-text-lg: 20px;
+    --ds-text-xl: 32px;
+    --ds-text-2xl: 48px;
+    --ds-text-3xl: 56px;
+  }
+}
+
+/* ==========================================================================
+   TAILWIND THEME MAPPING
+   Maps CSS variables to Tailwind utility classes
+   ========================================================================== */
+
+@theme inline {
+  /* Radii */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Colors */
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Feedback colors */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography - maps custom tokens to Tailwind utilities */
+  --font-size-xs: var(--ds-text-xs);
+  --font-size-sm: var(--ds-text-sm);
+  --font-size-base: var(--ds-text-base);
+  --font-size-lg: var(--ds-text-lg);
+  --font-size-xl: var(--ds-text-xl);
+  --font-size-2xl: var(--ds-text-2xl);
+  --font-size-3xl: var(--ds-text-3xl);
+
+  /* Breakpoints */
+  --breakpoint-sm: 768px;
+  --breakpoint-lg: 1200px;
+}
+
+/* ==========================================================================
+   BASE STYLES
+   ========================================================================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: var(--ds-text-base);
+    line-height: var(--ds-leading-normal);
+  }
+
+  /* Typography defaults */
+  h1 {
+    font-size: var(--ds-text-3xl);
+    line-height: var(--ds-leading-tight);
+    font-weight: var(--ds-font-bold);
+  }
+
+  h2 {
+    font-size: var(--ds-text-2xl);
+    line-height: var(--ds-leading-tight);
+    font-weight: var(--ds-font-semibold);
+  }
+
+  h3 {
+    font-size: var(--ds-text-xl);
+    line-height: var(--ds-leading-snug);
+    font-weight: var(--ds-font-semibold);
+  }
+
+  h4 {
+    font-size: var(--ds-text-lg);
+    line-height: var(--ds-leading-snug);
+    font-weight: var(--ds-font-medium);
+  }
+
+  p {
+    font-size: var(--ds-text-base);
+    line-height: var(--ds-leading-relaxed);
+  }
+
+  small {
+    font-size: var(--ds-text-sm);
+  }
+}
+
+/* ==========================================================================
+   UTILITY CLASSES
+   ========================================================================== */
+
+@layer utilities {
+  /* Text sizes using custom design system variables */
+  .text-display {
+    font-size: var(--ds-text-3xl);
+    line-height: var(--ds-leading-tight);
+  }
+
+  .text-heading {
+    font-size: var(--ds-text-2xl);
+    line-height: var(--ds-leading-tight);
+  }
+
+  .text-title {
+    font-size: var(--ds-text-xl);
+    line-height: var(--ds-leading-snug);
+  }
+
+  .text-body-lg {
+    font-size: var(--ds-text-lg);
+    line-height: var(--ds-leading-normal);
+  }
+
+  .text-body {
+    font-size: var(--ds-text-base);
+    line-height: var(--ds-leading-normal);
+  }
+
+  .text-caption {
+    font-size: var(--ds-text-sm);
+    line-height: var(--ds-leading-normal);
+  }
+
+  .text-micro {
+    font-size: var(--ds-text-xs);
+    line-height: var(--ds-leading-normal);
+  }
+
+  /* Marquee animation for logo bar */
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  /* Hide scrollbar for testimonials */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
